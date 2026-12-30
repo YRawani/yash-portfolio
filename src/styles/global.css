@@ -1,0 +1,153 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-midnight: #100b2e;
+  --color-deep: #160f3b;
+  --color-card: #291957;
+  --color-highlight: #382273;
+  --color-cyan: #05c8f5;
+  --color-electric: #168bff;
+  --color-muted: #b8b4d0;
+
+  --font-heading: 'Space Grotesk', 'Poppins', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --shadow-glow: 0 0 30px rgba(5, 200, 245, 0.25);
+  --shadow-card: 0 20px 50px -20px rgba(8, 4, 30, 0.8);
+}
+
+:root {
+  /* Height of the fixed navbar (Navbar.tsx uses h-(--navbar-height)). */
+  --navbar-height: 72px;
+  /* Visual gap between the navbar and a section's first content after anchor navigation. */
+  --section-gap: 40px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --section-gap: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-gap: 52px;
+  }
+}
+
+/*
+ * Single scroll-offset strategy: scroll-padding on the scroll container offsets every
+ * anchor/scrollIntoView target by exactly the navbar height. Sections supply the visual
+ * gap via their own top padding (pt-(--section-gap)). Do not add scroll-margin as well.
+ */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--navbar-height);
+}
+
+body {
+  margin: 0;
+  background: var(--color-midnight);
+  color: #fff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+::selection {
+  background: rgba(5, 200, 245, 0.35);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-midnight);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-highlight);
+  border-radius: 8px;
+}
+
+@utility glass {
+  /* No backdrop-filter: dozens of blurred layers cause scroll jank. */
+  background: linear-gradient(145deg, rgba(56, 34, 115, 0.85), rgba(41, 25, 87, 0.9));
+  border: 1px solid rgba(184, 180, 208, 0.14);
+  box-shadow: var(--shadow-card);
+}
+
+@utility text-gradient {
+  background: linear-gradient(90deg, #05c8f5, #168bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translate3d(0, -8px, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.25;
+  }
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

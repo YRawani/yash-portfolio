@@ -1,0 +1,148 @@
+import {
+  Bell,
+  Bluetooth,
+  BrainCircuit,
+  Cloud,
+  Code2,
+  Cpu,
+  Database,
+  FileUp,
+  Image as ImageIcon,
+  KeyRound,
+  Layers,
+  Lock,
+  Network,
+  Puzzle,
+  Radio,
+  RefreshCw,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Video,
+  Wallet,
+  Wrench,
+  Zap,
+} from 'lucide-react'
+import { FaAws, FaMicrosoft } from 'react-icons/fa'
+import {
+  SiAndroid,
+  SiAndroidstudio,
+  SiAppstore,
+  SiApple,
+  SiAxios,
+  SiBitbucket,
+  SiFirebase,
+  SiGit,
+  SiGooglemaps,
+  SiGoogleplay,
+  SiJavascript,
+  SiKotlin,
+  SiPostman,
+  SiReact,
+  SiRedux,
+  SiReduxsaga,
+  SiTypescript,
+  SiXcode,
+} from 'react-icons/si'
+import { VscAzure, VscAzureDevops } from 'react-icons/vsc'
+import type { SkillCategory } from '../types'
+
+export const skillCategories: SkillCategory[] = [
+  {
+    id: 'mobile',
+    title: 'Mobile Development',
+    icon: Smartphone,
+    skills: [
+      { name: 'React Native', icon: SiReact },
+      { name: 'TypeScript', icon: SiTypescript },
+      { name: 'JavaScript', icon: SiJavascript },
+      { name: 'Android SDK', icon: SiAndroid },
+      { name: 'Kotlin', icon: SiKotlin },
+      { name: 'Native Modules', icon: Puzzle },
+      { name: 'React Native New Architecture', icon: Layers },
+    ],
+  },
+  {
+    id: 'state',
+    title: 'State Management & Architecture',
+    icon: Layers,
+    skills: [
+      { name: 'Redux', icon: SiRedux },
+      { name: 'Redux Toolkit', icon: SiRedux },
+      { name: 'Redux Thunk', icon: SiRedux },
+      { name: 'Redux Saga', icon: SiReduxsaga },
+      { name: 'Zustand', icon: Database },
+      { name: 'Offline-first Architecture', icon: RefreshCw },
+    ],
+  },
+  {
+    id: 'backend',
+    title: 'Backend & API Integration',
+    icon: Network,
+    skills: [
+      { name: 'REST APIs', icon: Network },
+      { name: 'Axios', icon: SiAxios },
+      { name: 'Authentication & Authorization', icon: KeyRound },
+      { name: 'Secure API Communication', icon: ShieldCheck },
+      { name: 'mTLS', icon: Lock },
+      { name: 'Multipart/FormData', icon: FileUp },
+    ],
+  },
+  {
+    id: 'cloud',
+    title: 'Authentication & Cloud',
+    icon: Cloud,
+    skills: [
+      { name: 'Microsoft Azure AD / MSAL', icon: VscAzure },
+      { name: 'Firebase Authentication', icon: SiFirebase },
+      { name: 'Firebase Crashlytics', icon: SiFirebase },
+      { name: 'Firebase Remote Config', icon: SiFirebase },
+      { name: 'AWS', icon: FaAws },
+    ],
+  },
+  {
+    id: 'advanced',
+    title: 'Advanced Mobile Features',
+    icon: Cpu,
+    skills: [
+      { name: 'BLE / Bluetooth Low Energy', icon: Bluetooth },
+      { name: 'IoT Integrations', icon: Radio },
+      { name: 'OTA Firmware Updates', icon: Zap },
+      { name: 'AI Chat Integrations', icon: BrainCircuit },
+      { name: 'Streaming API Responses', icon: Sparkles },
+      { name: 'Image-Based AI Queries', icon: ImageIcon },
+      { name: 'Push Notifications', icon: Bell },
+      { name: 'Video Calling', icon: Video },
+      { name: 'Google Maps', icon: SiGooglemaps },
+      { name: 'Payment Gateway Integration', icon: Wallet },
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Development Tools',
+    icon: Wrench,
+    skills: [
+      { name: 'Git', icon: SiGit },
+      { name: 'Azure DevOps', icon: VscAzureDevops },
+      { name: 'Bitbucket', icon: SiBitbucket },
+      { name: 'Android Studio', icon: SiAndroidstudio },
+      { name: 'Xcode', icon: SiXcode },
+      { name: 'Postman', icon: SiPostman },
+      { name: 'Google Play Console', icon: SiGoogleplay },
+      { name: 'App Store Connect', icon: SiAppstore },
+      { name: 'TestFlight', icon: SiApple },
+    ],
+  },
+]
+
+/** Technologies shown in the hero tag row. */
+export const heroTech = ['React Native', 'TypeScript', 'Kotlin', 'Android']
+
+export const floatingBadges = [
+  { label: 'React Native', icon: SiReact },
+  { label: 'TypeScript', icon: SiTypescript },
+  { label: 'Kotlin', icon: SiKotlin },
+  { label: 'Android', icon: SiAndroid },
+  { label: 'Azure', icon: FaMicrosoft },
+  { label: 'Code', icon: Code2 },
+]
